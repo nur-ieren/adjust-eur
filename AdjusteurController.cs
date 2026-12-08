@@ -77,7 +77,7 @@ namespace NurIeren.Adjusteur
             EditorApplication.delayCall += Apply;
         }
 
-        [MenuItem(MenuPath)]
+        [MenuItem(MenuPath, false, 1000)]
         static void Toggle() => Enabled = !Enabled;
 
         [MenuItem(MenuPath, true)]
