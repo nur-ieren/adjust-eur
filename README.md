@@ -1,6 +1,6 @@
 # adjust'eur
 
-[Japanese](README.ja.md)
+[日本語](README.ja.md)
 
 A Unity Editor tool that overlays the Scene View with a display for inspecting hue, saturation, and value.
 
