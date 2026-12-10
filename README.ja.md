@@ -28,7 +28,8 @@ HSVまたは知覚的なOKLCH表示の確認を切り替えながら、シーン
 
 1. このリポジトリのファイルをUnityプロジェクト内の `Assets/nur_ieren/adjust'eur` に配置してください。
 2. Unityがコンパイルを完了するまで待ちます。
-3. Scene Viewを開きます。
+3. URPプロジェクトの場合のみ、URP Rendererアセットの Renderer Features に `AdjusteurRendererFeature` を追加します。
+4. Scene Viewを開きます。
 
 ## 使い方
 
@@ -56,8 +57,9 @@ HSVまたは知覚的なOKLCH表示の確認を切り替えながら、シーン
 
 ## 注意事項
 
-- Scene Viewカメラに `CameraEvent.AfterImageEffects` でCommandBufferを差し込みます。
-- Built-in Render Pipeline向けで、URP / HDRPでは動作しません。
+- 対応はBuilt-in Render PipelineとURPのみです。HDRPでは動作せず、警告を出して自動で無効化されます。
+- Built-in Render PipelineではScene Viewカメラに `CameraEvent.AfterImageEffects` でCommandBufferを差し込みます。URPでは `AdjusteurRendererFeature` 経由で描画し、Scene Viewカメラにだけ適用されます。
+- `Adjusteur.shader` のファイル名は変更しないでください（ファイル名とシェーダー名で検索します）。
 - シーンの見た目を変更するEditor表示ツールであり、シーン上のオブジェクト、マテリアル、アニメーション、レンダー設定は変更しません。
 - Scene View以外のカメラにはフィルターを適用しません。
 

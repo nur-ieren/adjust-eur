@@ -10,8 +10,10 @@ namespace NurIeren.Adjusteur
     public enum ColorMethod { HSV, OKLCH }
 
     /// <summary>
-    /// SceneViewカメラにCommandBufferを差し込み、画面全体をHSVベースで再描画する。
-    /// (Built-in Render Pipeline向け)
+    /// SceneViewに画面全体のHSV/OKLCH分析表示を重ねる。
+    /// 対応パイプラインは Built-in Render Pipeline と URP のみ（HDRP非対応）。
+    /// BIRP では SceneViewカメラに CommandBuffer を差し込み、
+    /// URP では AdjusteurRendererFeature（URP/ フォルダ）が描画する。
     /// </summary>
     [InitializeOnLoad]
     public static class AdjusteurController
@@ -27,6 +29,24 @@ namespace NurIeren.Adjusteur
         static Material _mat;
         static CommandBuffer _cb;
         static readonly HashSet<Camera> _attached = new HashSet<Camera>();
+        static bool _unsupportedWarned;
+        static bool _featureWarned;
+
+        enum PipelineKind { BuiltIn, Urp, Unsupported }
+
+        static PipelineKind CurrentPipeline
+        {
+            get
+            {
+                var rp = GraphicsSettings.currentRenderPipeline;
+                if (rp == null) return PipelineKind.BuiltIn;
+                // URP アセンブリへ直接参照せず型名で判定する
+                // （BIRPプロジェクトにURPパッケージが無くてもコンパイルできるようにするため）
+                return rp.GetType().FullName == "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset"
+                    ? PipelineKind.Urp
+                    : PipelineKind.Unsupported;
+            }
+        }
 
         public static bool Enabled
         {
@@ -90,12 +110,35 @@ namespace NurIeren.Adjusteur
         static void OnSceneGui(SceneView sv)
         {
             if (!Enabled || sv == null || sv.camera == null) return;
+            // CommandBuffer 差し込みは BIRP 専用。URP では RendererFeature が描画する
+            if (CurrentPipeline != PipelineKind.BuiltIn) return;
             if (!_attached.Contains(sv.camera) && EnsureResources()) Attach(sv.camera);
         }
 
         static void Apply()
         {
-            if (Enabled && EnsureResources())
+            if (Enabled && CurrentPipeline == PipelineKind.Unsupported)
+            {
+                // 対応は BIRP と URP のみ。HDRP 等では何も起きないまま有効表示にせず、警告して無効化する
+                if (!_unsupportedWarned)
+                {
+                    _unsupportedWarned = true;
+                    Debug.LogWarning("[nur_ieren] adjust'eur は Built-in Render Pipeline と URP のみ対応です。このプロジェクトのパイプラインでは動作しないため無効化しました。");
+                }
+                EditorPrefs.SetBool(Key + "Enabled", false);
+                Detach();
+                SceneView.RepaintAll();
+                Changed?.Invoke();
+                return;
+            }
+
+            if (Enabled && CurrentPipeline == PipelineKind.Urp)
+            {
+                // 描画は AdjusteurRendererFeature が EditorPrefs を読んで行う
+                Detach();
+                WarnIfFeatureMissing();
+            }
+            else if (Enabled && EnsureResources())
             {
                 UpdateMaterial();
                 foreach (SceneView sv in SceneView.sceneViews)
@@ -108,6 +151,34 @@ namespace NurIeren.Adjusteur
             }
             SceneView.RepaintAll();
             Changed?.Invoke();
+        }
+
+        static void WarnIfFeatureMissing()
+        {
+            var rp = GraphicsSettings.currentRenderPipeline;
+            if (rp == null) return;
+            var so = new SerializedObject(rp);
+            var list = so.FindProperty("m_RendererDataList");
+            if (list == null || !list.isArray) return;
+            for (int i = 0; i < list.arraySize; i++)
+            {
+                var data = list.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (data == null) continue;
+                var feats = new SerializedObject(data).FindProperty("m_RendererFeatures");
+                if (feats == null || !feats.isArray) continue;
+                for (int j = 0; j < feats.arraySize; j++)
+                {
+                    var f = feats.GetArrayElementAtIndex(j).objectReferenceValue;
+                    if (f != null && f.GetType().Name == "AdjusteurRendererFeature")
+                    {
+                        _featureWarned = false;
+                        return;
+                    }
+                }
+            }
+            if (_featureWarned) return;
+            _featureWarned = true;
+            Debug.LogWarning("[nur_ieren] adjust'eur: URP Renderer アセットに AdjusteurRendererFeature が追加されていません。Renderer アセットの Renderer Features に追加してください。");
         }
 
         static bool EnsureResources()
