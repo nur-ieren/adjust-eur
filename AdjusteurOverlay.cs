@@ -52,7 +52,8 @@ namespace NurIeren.Adjusteur
                 var m = AdjusteurController.Mode;
                 Show(curve, m == HsvMode.Combined || m == HsvMode.SaturationOnly);
                 Show(floor, m != HsvMode.ValueOnly);
-                Show(blur, m != HsvMode.ValueOnly && m != HsvMode.SaturationOnly);
+                // シェーダーは _Mode < 2.5（Combined / HueOnly / SaturationOnly）でぼかしを適用するため、ValueOnly 以外で表示する
+                Show(blur, m != HsvMode.ValueOnly);
                 Show(flat, m == HsvMode.Combined);
                 Show(fv, m == HsvMode.Combined || m == HsvMode.HueOnly);
             }

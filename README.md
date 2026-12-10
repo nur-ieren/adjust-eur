@@ -9,7 +9,6 @@ It can switch between HSV and perceptual OKLCH-based OKLab analysis to inspect a
 ## Overview
 
 - **Unity Version:** 6000.0.67f1
-- **Render Pipeline:** Built-in Render Pipeline
 - **Menu:** `nur_ieren > adjust'eur`
 - **Scene View:** Controlled through an Overlay panel and the menu item
 
@@ -19,9 +18,9 @@ It can switch between HSV and perceptual OKLCH-based OKLab analysis to inspect a
 - Switches between **HSV** and **OKLCH** color analysis.
 - Supports four display modes:
   - **Combined** — Displays hue, saturation, and value together.
-  - **Hue Only** — Displays hue only.
-  - **Saturation Only** — Displays saturation as grayscale.
-  - **Value Only** — Displays value as grayscale.
+  - **HueOnly** — Displays hue only.
+  - **SaturationOnly** — Displays saturation as grayscale.
+  - **ValueOnly** — Displays value as grayscale.
 - Adjusts saturation curve, low-saturation noise removal, color blur, value flattening, and reference value.
 - Settings are stored in Unity EditorPrefs and remain after restarting Unity.
 
@@ -40,6 +39,8 @@ It can switch between HSV and perceptual OKLCH-based OKLab analysis to inspect a
 3. Choose the menu item again to disable it.
 
 ### Adjust in the Overlay panel
+
+The panel labels are Japanese only; there is no language switch. The actual labels are shown below.
 
 1. Open the `adjust'eur` Overlay in the Scene View.
 2. Use the button at the top to toggle the filter.
@@ -60,10 +61,7 @@ It can switch between HSV and perceptual OKLCH-based OKLab analysis to inspect a
 - The tool attaches a CommandBuffer at `CameraEvent.AfterImageEffects` to Scene View cameras.
 - It is intended for the Built-in Render Pipeline and is not supported in URP or HDRP.
 - It changes only the Editor's Scene View display. Scene objects, Materials, animations, and render settings are not modified.
-- OKLCH uses an OKLab-based color vector implementation.
 - It does not apply the filter to cameras outside the Scene View.
-- If `Adjusteur.shader` cannot be found, the filter will not enable and an error is logged to the Console.
-- Settings are saved through Unity `EditorPrefs`.
 
 ## Author
 

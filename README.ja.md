@@ -10,6 +10,7 @@ HSVまたは知覚的なOKLCH表示の確認を切り替えながら、シーン
 
 - **Unityバージョン：** 6000.0.67f1
 - **メニュー：** `nur_ieren > adjust'eur`
+- **Scene View：** Overlayパネルとメニュー項目から操作
 
 ## 機能
 
@@ -17,9 +18,9 @@ HSVまたは知覚的なOKLCH表示の確認を切り替えながら、シーン
 - **HSV** と **OKLCH** の色空間を切り替えられます。
 - 表示モードは次の4種類です。
   - **Combined** — 色相・彩度・明度を組み合わせて表示
-  - **Hue Only** — 色相だけを表示
-  - **Saturation Only** — 彩度だけをグレースケールで表示
-  - **Value Only** — 明度だけをグレースケールで表示
+  - **HueOnly** — 色相だけを表示
+  - **SaturationOnly** — 彩度だけをグレースケールで表示
+  - **ValueOnly** — 明度だけをグレースケールで表示
 - 彩度カーブ、低彩度ノイズ除去、色ぼかし、明度フラット、基準明度を調整できます。
 - 設定はUnityのEditorPrefsに保存され、Unityの再起動後も有効です。
 
@@ -55,6 +56,8 @@ HSVまたは知覚的なOKLCH表示の確認を切り替えながら、シーン
 
 ## 注意事項
 
+- Scene Viewカメラに `CameraEvent.AfterImageEffects` でCommandBufferを差し込みます。
+- Built-in Render Pipeline向けで、URP / HDRPでは動作しません。
 - シーンの見た目を変更するEditor表示ツールであり、シーン上のオブジェクト、マテリアル、アニメーション、レンダー設定は変更しません。
 - Scene View以外のカメラにはフィルターを適用しません。
 

@@ -122,7 +122,7 @@ namespace NurIeren.Adjusteur
                 }
                 if (shader == null)
                 {
-                    Debug.LogError("[nur_ieren] Adjusteur.shader が見つかりません。Assets/nur_ieren/adjusteur/Shaders/ に置いてください。");
+                    Debug.LogError("[nur_ieren] Adjusteur.shader が見つかりません。ファイル名を変更せず（Adjusteur.shader のまま）、プロジェクト内に配置してください。検索はファイル名とシェーダー内部名 Hidden/nur_ieren/Adjusteur の一致で行われます。");
                     EditorPrefs.SetBool(Key + "Enabled", false);
                     return false;
                 }
