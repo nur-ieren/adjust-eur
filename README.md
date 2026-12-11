@@ -61,7 +61,7 @@ The panel labels are Japanese only; there is no language switch. The actual labe
 
 - Supports the Built-in Render Pipeline and URP only. HDRP is not supported; the tool warns and disables itself there.
 - In the Built-in Render Pipeline it attaches a CommandBuffer at `CameraEvent.AfterImageEffects` to Scene View cameras. In URP it draws through `AdjusteurRendererFeature`, which applies only to Scene View cameras.
-- Do not rename `Adjusteur.shader`; the tool looks it up by file name and shader name.
+- Do not rename `Adjusteur.shader` or `AdjusteurURP.shader`; the tool looks them up by shader name.
 - It changes only the Editor's Scene View display. Scene objects, Materials, animations, and render settings are not modified.
 - It does not apply the filter to cameras outside the Scene View.
 

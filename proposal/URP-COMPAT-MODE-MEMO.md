@@ -32,7 +32,7 @@ RenderGraph 経路と同じ形にする。一時テクスチャ（RTHandle）を
   （MSAA のカメラカラーからのブリットは Blitter 側で解決される）
 - `_AdjusteurTexelSize` は従来どおりカメラ解像度から設定する
 
-提案コードは同フォルダの `AdjusteurRendererFeature.cs`（`Execute` と
+提案コードは同フォルダの `AdjusteurRendererFeature.cs.txt`（コンパイル対象外にするため `.txt` にしてある。本実装時は `.cs` に戻して `URP/` 側へ反映する）（`Execute` と
 一時テクスチャの確保・解放だけが現行と違う）。
 
 ## 検討した代替案

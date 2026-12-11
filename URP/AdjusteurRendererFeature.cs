@@ -26,7 +26,7 @@ namespace NurIeren.Adjusteur
         public override void Create()
         {
 #if UNITY_EDITOR
-            var shader = Shader.Find("Hidden/nur_ieren/Adjusteur");
+            var shader = Shader.Find("Hidden/nur_ieren/AdjusteurURP");
             if (shader != null)
                 _material = CoreUtils.CreateEngineMaterial(shader);
 #endif
