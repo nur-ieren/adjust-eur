@@ -59,7 +59,7 @@ HSVまたは知覚的なOKLCH表示の確認を切り替えながら、シーン
 
 - 対応はBuilt-in Render PipelineとURPのみです。HDRPでは動作せず、警告を出して自動で無効化されます。
 - Built-in Render PipelineではScene Viewカメラに `CameraEvent.AfterImageEffects` でCommandBufferを差し込みます。URPでは `AdjusteurRendererFeature` 経由で描画し、Scene Viewカメラにだけ適用されます。
-- `Adjusteur.shader` と `AdjusteurURP.shader` のファイル名は変更しないでください（シェーダー名で検索します）。
+- `Adjusteur.shader` のファイル名は変更しないでください（ファイル名とシェーダー名で検索します）。
 - シーンの見た目を変更するEditor表示ツールであり、シーン上のオブジェクト、マテリアル、アニメーション、レンダー設定は変更しません。
 - Scene View以外のカメラにはフィルターを適用しません。
 
